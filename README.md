@@ -43,4 +43,4 @@ Interactive OpenAPI docs are then available at `http://localhost:8000/docs`.
 - **Static demo routes:** Forensic analysis, DigiLocker, and EPFO routes return hardcoded/simulated data. `POST /api/applications` and `POST /api/audit` do not persist writes; there is no database or authentication layer.
 - **Client-side secrets in simulation:** `app/authority-bridge/page.tsx` embeds mock `clientSecret` literals directly in browser code to demonstrate Web Crypto HMAC-SHA256 signing.
 - **Default mismatch:** `alliedLabSharingFraction` defaults to `0.30` in `app/api/compliance/calculate/route.ts`, `0.0` in `lib/aph-engine.ts`, and `0.15` (`allied_lab_sharing`) in `backend/main.py`.
-- **Tooling & licensing:** No test suite, no CI workflow, ESLint is not installed (so `npm run lint` prompts interactively), and no `LICENSE` file is included.
+- **Tooling & license:** No test suite, no CI workflow, and ESLint is not installed (so `npm run lint` prompts interactively). Licensed under [Apache-2.0](LICENSE).
