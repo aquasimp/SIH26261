@@ -1,33 +1,46 @@
-# AICTE Scrutiny Workstation
+# AICTE Scrutiny Workstation (SIH26261)
 
-A document-review prototype for Smart India Hackathon 2026, PS 26261. A reviewer opens an institution’s dossier, checks supporting records, inspects discrepancies and records a decision with supporting remarks.
+Prototype document-review workstation built for Smart India Hackathon 2026 (Problem Statement 26261). Reviewers inspect seeded institutional dossiers, run Approval Process Handbook (APH) norm calculations, browse simulated forensic anomalies, and walk through an audit log view.
 
-[Open the demo](https://aicte-scrutiny.vercel.app/)
+Demo deployment: https://aicte-scrutiny.vercel.app/
 
-## Review a dossier
+> Status note: this prototype overlaps with `SIH26265` and is a candidate for archiving rather than active maintenance.
 
-Start in **Applications** and select a seeded institution. Follow a flagged item into **Forensics** or **Infrastructure**, then inspect the evidence and the audit trail. The [fixture data](lib/mock-data.ts) makes it possible to revisit the same case from different views.
+## What is actually implemented
 
-The [APH calculation module](lib/aph-engine.ts) implements the project’s interpretation of selected handbook rules. Document-forensics and authority-bridge screens include simulated responses. A demo verification result describes its fixture and cannot establish the authenticity of a real document.
+- `lib/aph-engine.ts` — deterministic built-up area, faculty ratio, and ICI compliance calculations.
+- `lib/crypto-utils.ts` — browser Web Crypto helpers (SHA-256 chain hashing and HMAC-SHA256 signing).
+- Next.js App Router UI (`next: ^15.2.1`, React 19, Tailwind CSS v4) backed by fixture data in `lib/mock-data.ts` and `components/workbench/ForensicDocumentCanvas.tsx` inside `/applications/[id]`.
 
-## Run the web app
+## Running locally
+
+Web app:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). For a local build check, run `npx tsc --noEmit` and `npm run build`.
+Type-check and build:
 
-## Inspect the separate API
+```bash
+npx tsc --noEmit
+npm run build
+```
 
-The [FastAPI service](backend/main.py) includes calculation and simulation endpoints. To explore its request and response schemas, create a Python virtual environment and run from the repository root:
+Standalone FastAPI service (`backend/main.py`, not wired to the frontend):
 
 ```bash
 python -m pip install -r backend/requirements.txt
 python -m uvicorn backend.main:app --port 8000
 ```
 
-Open the [local API explorer](http://localhost:8000/docs). The [application views](app/applications/) and [authority-bridge view](app/authority-bridge/) show how the demo presents institutional evidence.
+Interactive OpenAPI docs are then available at `http://localhost:8000/docs`.
 
-License: MIT.
+## Honest limitations
+
+- **Disconnected backend & advertised models:** The frontend never calls `backend/main.py`. The FastAPI file lists model names such as `TruFor (Noiseprint++ + ResAware)`, `NFA-ViT`, and `RetinaFace + ArcFace 512-D`, none of which are implemented or loaded.
+- **Static demo routes:** Forensic analysis, DigiLocker, and EPFO routes return hardcoded/simulated data. `POST /api/applications` and `POST /api/audit` do not persist writes; there is no database or authentication layer.
+- **Client-side secrets in simulation:** `app/authority-bridge/page.tsx` embeds mock `clientSecret` literals directly in browser code to demonstrate Web Crypto HMAC-SHA256 signing.
+- **Default mismatch:** `alliedLabSharingFraction` defaults to `0.30` in `app/api/compliance/calculate/route.ts`, `0.0` in `lib/aph-engine.ts`, and `0.15` (`allied_lab_sharing`) in `backend/main.py`.
+- **Tooling & licensing:** No test suite, no CI workflow, ESLint is not installed (so `npm run lint` prompts interactively), and no `LICENSE` file is included.
