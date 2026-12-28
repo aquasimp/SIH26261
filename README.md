@@ -37,7 +37,7 @@ python -m uvicorn backend.main:app --port 8000
 
 Interactive OpenAPI docs are then available at `http://localhost:8000/docs`.
 
-## Honest limitations
+## What is mocked or missing
 
 - **Disconnected backend & advertised models:** The frontend never calls `backend/main.py`. The FastAPI file lists model names such as `TruFor (Noiseprint++ + ResAware)`, `NFA-ViT`, and `RetinaFace + ArcFace 512-D`, none of which are implemented or loaded.
 - **Static demo routes:** Forensic analysis, DigiLocker, and EPFO routes return hardcoded/simulated data. `POST /api/applications` and `POST /api/audit` do not persist writes; there is no database or authentication layer.
