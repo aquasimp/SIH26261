@@ -34,7 +34,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# ----------------- Models -----------------
+# Models
 
 class ElaRequest(BaseModel):
     document_id: str = "DOC-FIRE-01"
@@ -91,7 +91,7 @@ class AuditBlockModel(BaseModel):
 class ChainVerifyRequest(BaseModel):
     blocks: List[AuditBlockModel]
 
-# ----------------- Endpoints -----------------
+# Endpoints
 
 @app.get("/")
 def root():

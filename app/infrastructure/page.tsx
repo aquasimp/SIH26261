@@ -527,7 +527,7 @@ export default function InfrastructureStudioPage() {
     return validateMultiPlotContiguity(spatialProfile.plots);
   }, [spatialProfile.plots]);
 
-  // Section 2: Photo CV Overlay controls
+  // Photo overlay controls
   const [activePhotoId, setActivePhotoId] = useState<string>('PHOTO-01');
   const [showBoundingBoxes, setShowBoundingBoxes] = useState<boolean>(true);
   const [selectedDetectionId, setSelectedDetectionId] = useState<string | null>(null);
@@ -595,7 +595,7 @@ export default function InfrastructureStudioPage() {
         </div>
       </div>
 
-      {/* 4-Cell Liquid Glass Metric Strip with 2px Top Severity Rules */}
+      {/* 4-cell metric strip with severity rules */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
         {/* Cell 1: Total Built-up Area */}
         <div
