@@ -50,7 +50,7 @@ class ComplianceCalcRequest(BaseModel):
     pg_intake: int = 60
     fsi_norm: float = 2.0
     zone_type: str = "Urban"
-    allied_lab_sharing: float = 0.15
+    allied_lab_sharing: float = 0.0
 
 class OverrideRequest(BaseModel):
     application_id: str

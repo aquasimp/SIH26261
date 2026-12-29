@@ -20,7 +20,7 @@ export async function POST(request: Request) {
     const zoneType = (body.zoneType as 'Mega/Metro' | 'Urban' | 'Rural') || 'Urban';
     const fsiLoc = Number(body.fsiLoc ?? 2.0);
     // 30% allied lab sharing reduction default or custom up to 0.30
-    const alliedLabSharingFraction = Math.min(0.30, Math.max(0, Number(body.alliedLabSharingFraction ?? 0.30)));
+    const alliedLabSharingFraction = Math.min(0.30, Math.max(0, Number(body.alliedLabSharingFraction ?? 0)));
 
     // Compute Built-Up and Dynamic Land Norms
     // TB_req = (INA_req + ADA_req + AMA_req) * 1.25

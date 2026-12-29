@@ -1,29 +1,28 @@
 # AICTE Scrutiny Workstation (SIH26261)
 
-Prototype document-review workstation built for Smart India Hackathon 2026 (Problem Statement 26261). Reviewers inspect seeded institutional dossiers, run Approval Process Handbook (APH) norm calculations, browse simulated forensic anomalies, and walk through an audit log view.
+A review desk for synthetic institutional applications. Inspect a seeded dossier, change its inputs and see how the area and staffing estimates change. Built for Smart India Hackathon 2026, problem 26261.
 
-Demo deployment: https://aicte-scrutiny.vercel.app/
+[Open the demo](https://aicte-scrutiny.vercel.app/) · [Read the formulas](lib/aph-engine.ts) · [Run the examples](tests/area.test.mjs)
 
-> Status note: this prototype overlaps with `SIH26265` and is a candidate for archiving rather than active maintenance.
+## Check a calculation
 
-## What is actually implemented
+An intake of 100 students per year over four years gives the example 400 students and 1,600 m² of instructional space. Without an explicit sharing arrangement the model applies no discount. At 30% sharing, the lab component falls by 192 m², bringing instructional space to 1,408 m².
 
-- `lib/aph-engine.ts` — deterministic built-up area, faculty ratio, and ICI compliance calculations.
-- `lib/crypto-utils.ts` — browser Web Crypto helpers (SHA-256 chain hashing and HMAC-SHA256 signing).
-- Next.js App Router UI (`next: ^15.2.1`, React 19, Tailwind CSS v4) backed by fixture data in `lib/mock-data.ts` and `components/workbench/ForensicDocumentCanvas.tsx` inside `/applications/[id]`.
+The Next.js interface uses [sample dossiers](lib/mock-data.ts). Its built-up area, staffing and compliance rules are deterministic. Forensic annotations, identity checks and external agency responses are simulated. Use synthetic records only.
 
 ## Running locally
 
 Web app:
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Type-check and build:
+Run the area checks on Node.js 24, type-check and build.
 
 ```bash
+node --test tests/area.test.mjs
 npx tsc --noEmit
 npm run build
 ```
@@ -37,10 +36,10 @@ python -m uvicorn backend.main:app --port 8000
 
 Interactive OpenAPI docs are then available at `http://localhost:8000/docs`.
 
-## What is mocked or missing
+## Scope
 
-- **Disconnected backend & advertised models:** The frontend never calls `backend/main.py`. The FastAPI file lists model names such as `TruFor (Noiseprint++ + ResAware)`, `NFA-ViT`, and `RetinaFace + ArcFace 512-D`, none of which are implemented or loaded.
-- **Static demo routes:** Forensic analysis, DigiLocker, and EPFO routes return hardcoded/simulated data. `POST /api/applications` and `POST /api/audit` do not persist writes; there is no database or authentication layer.
-- **Client-side secrets in simulation:** `app/authority-bridge/page.tsx` embeds mock `clientSecret` literals directly in browser code to demonstrate Web Crypto HMAC-SHA256 signing.
-- **Default mismatch:** `alliedLabSharingFraction` defaults to `0.30` in `app/api/compliance/calculate/route.ts`, `0.0` in `lib/aph-engine.ts`, and `0.15` (`allied_lab_sharing`) in `backend/main.py`.
-- **Tooling & license:** No test suite, no CI workflow, and ESLint is not installed (so `npm run lint` prompts interactively). Licensed under [Apache-2.0](LICENSE).
+The FastAPI service runs separately. The UI uses fixtures and displays sample forensic results. There is no connected model, persistent submission store or authenticated audit service. The browser cryptography examples use demonstration values.
+
+For the separate fixed-deposit workflow, see the [deposit register](https://github.com/aquasimp/aicte-deposit-register).
+
+[Automated checks](.github/workflows/checks.yml) · [Apache-2.0](LICENSE)
